@@ -1,0 +1,5 @@
+langgraph
+
+python-dotenv==1.2.4
+
+ollama

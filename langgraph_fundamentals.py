@@ -19,7 +19,7 @@ class MyState(TypedDict):
     c: int
 
 def input(state:MyState):
-    state['a'] = 10
+    state['a'] = 10    #a=10,b=22
     state['b'] = 22
     return state
 
@@ -33,10 +33,12 @@ graph.add_node("node1",input)
 
 graph.add_edge(START,"node1")
 graph.add_edge("node1","node2")
+graph.add_edge("node2","node1")
 graph.add_edge("node2",END)
+
 
 myGraph = graph.compile()
 
-result = myGraph.invoke({})
+result = myGraph.invoke({"a":50, "b":30, "c":5}) #State variable a=50,b=30,c=5
 
 print(result)
